@@ -1,21 +1,28 @@
 #include "chess.h"
 #include "figures.h"
+#include <stdio.h>
 
-void display(){
-  char** blackKnight = flipV2(knight);
-  
-  interpreter(blackKnight);
+void display() {
+
+	interpreter(join(queen,flipV2(queen)));
 }
 
 char** flipV2(char** ppc) {
 
-        char** aux = ppc;
-        int i, j;
+	int i;
+	int a = altura(*ppc);
+	char** aux = pawn;
 
-        for (i = 0; ppc[i]; ++i)
-                for (j = 0; *(ppc[i] + j) /**(*(ppc + i) + j)*/; ++j)
-                        *(aux[i] + j) = *(ppc[ *(ppc[i]) - i] + j);
-	// el complemento, lo que se hace es n-i donde n, es el largo de mi string
-        return aux;
+	for (i = 0; ppc[i]; ++i) {
+		aux[i] = ppc[a - i - 1];
+		
 }
 
+	return aux;
+}
+int altura(char* pc) {
+	int i = 0;
+	while (*(pc+i))
+		i++;
+return i;
+}
