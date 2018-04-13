@@ -1,45 +1,40 @@
-#include "chess.h"
+:#include "chess.h"
 #include "figures.h"
+#include <stdio.h>
+#include <stdlib.h>
 
-void display(){
+void display() {
 
-	char** w = flipV2(king);
-	interpreter(w);
+	interpreter((queen,flipV2(whiteSquare)));
 }
 
-/* create a image equal at parameter */
 char** flipV2(char** ppc) {
 
-	int i, j, k;
-	char *altura, *largo;
-	altura = length(*ppc);
-	largo = length(ppc);
+	int i, j;
+	int a = altura(ppc);
+//	int l = largo(*ppc);
 
-	char** aux;
-	
-	aux = (char*)malloc(altura);
-	for (k = 0; k < largo; ++k)
-		*(aux + k) = (char)malloc(largo);
-	
+	char** aux = malloc(sizeof(char*)*a);
+	for (i = 0; i < a -1; i++)
+		*(aux+i) = malloc(sizeof(char)*58);
+
 	for (i = 0; ppc[i]; ++i)
-		for (j = 0; *(ppc[i] + j); ++j);
-			*(aux[i] + j) = *(ppc[i] +j);
+		for (j = 0; j < 58; ++j)
+			*(*(aux+i) + j) = *(*(ppc+j) + i);
 
-	for (k = 0; k < largo; ++k)
-		free(*(aux+k));
-	free(aux);
-	
+	for (i = 0; i < a-1; ++i)
+		free(aux[i]);	
 	return aux;
 }
-
-/* return lenght of string */
-int length(char* pc) {
-	int c = 0;
-	while (*(pc+c))
-		c++;
-	return c;
+int altura(char** pc) {
+	int i = 0;
+	while (pc[i])
+		i++;
+	return i;
 }
-int width(char ** ppc) {
-
-return 2;
+int largo(char* pc) {
+	int i = 0;
+	while (pc[i])
+		i++;
+	return i;
 }
