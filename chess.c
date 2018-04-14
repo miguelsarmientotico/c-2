@@ -33,3 +33,35 @@ char** join(char** elem1, char** elem2) {
 	return nuevo;
 }
 
+char** up(char** elem1, char** elem2) {
+  int welem1 = 0;
+  int lelem1 = 0;
+  char *palabra1 = (char*)elem1[0];
+  
+  for(lelem1; elem1[lelem1] != '\0'; lelem1++);
+  for(welem1; palabra1[welem1] != '\0'; welem1++);
+  
+  int welem2 = 0;
+  int lelem2 = 0;
+  char *palabra2 = (char*)elem2[0];
+  
+  for(lelem2; elem2[lelem2] != '\0'; lelem2++);
+  for(welem2; palabra2[welem2] != '\0'; welem2++);
+ 
+
+  char **nuevo;
+	nuevo = (char**) malloc((lelem1+lelem2)*sizeof(char*));
+  for (int i = 0;i < (lelem1+lelem2);i++){
+    nuevo[i] = (char*)malloc((welem1)*sizeof(char));
+  }
+  for (int i = 0; i < (lelem1 +lelem2); i++){
+    for (int j = 0;j < welem1; j++){
+      if(i<lelem1)
+        nuevo[i][j] = elem1[i][j];
+      else
+        nuevo[i][j] = elem2[i-lelem1][j];
+    }
+  }
+	return nuevo;
+}
+
