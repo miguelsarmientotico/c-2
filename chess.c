@@ -5,7 +5,7 @@
 
 void display(){
 
-	char** firstJoin = up2(up2(king, queen), knight);
+	char** firstJoin = repeatH2(king, 3);
 
 	interpreter(firstJoin);
 }
@@ -58,6 +58,13 @@ char** up2(char** fig, char** fig2){
   *(aux + maxWidth) = 0;
 
   return aux;
+}
+
+char** repeatH2(char** fig, int n){
+  if(n <= 1)
+    return fig;
+  else
+    return join2(fig, repeatH2(fig, n-1));
 }
 
 
