@@ -28,6 +28,8 @@ char** join2(char** fig, char** fig2){
     }
   }
 
+  *(aux + width(fig)) = 0;
+
   return aux;
 }
 
