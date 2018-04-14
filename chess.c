@@ -5,10 +5,10 @@
 
 void display(){
 
-	char** firstJoin = repeatV2(king, 8);
-  /*char** tablero = superImpose(firstJoin, repeatH(join(whiteSquare, reverse(whiteSquare)), 4));*/
+	char** firstJoin = repeatH2(king, 8);
+  char** tablero = superImpose(firstJoin, repeatH(join(whiteSquare, reverse(whiteSquare)), 4));
   
-	interpreter(firstJoin);
+	interpreter(tablero);
 }
 
 char** join2(char** fig, char** fig2){
@@ -18,7 +18,7 @@ char** join2(char** fig, char** fig2){
   char** aux = malloc(sizeof(char*) * (width(fig)));
 
   for(i = 0; i < width(fig); i++)
-    *(aux + i) = malloc(sizeof(char) * maxLength);
+    *(aux + i) = malloc(sizeof(char) * maxLength + 1);
 
   for(i = 0; i < width(fig); ++i){
     for(j = 0; j < maxLength; ++j){
@@ -28,7 +28,7 @@ char** join2(char** fig, char** fig2){
         *(*(aux + i) +j) = *(*(fig2 + i ) + (j - length(fig[0])));
     }
     
-   // *(*(aux + i) + maxLength) = 0;
+    *(*(aux + i) + maxLength) = 0;
   }
 
   *(aux + width(fig)) = 0;
