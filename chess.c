@@ -5,12 +5,12 @@
 
 void display(){
 
-	char** w = rotateL2(join(king,queen));
+	char** w = reverse2(join(king,queen));
 	interpreter(w);
 }
 
 /* create a image equal at parameter */
-char** rotateL2(char** ppc) {
+char** reverse2(char** ppc) {
 
 	/* al ser una matriz de char 
 	   tenemos que darle final en cada puntero de char (string)
@@ -21,13 +21,6 @@ char** rotateL2(char** ppc) {
 	int i, j, k;
 	int largo = length(ppc[0]);
 	int altura = width(ppc);
-	/* ahora la altura = largo 
-	   y el largo = altura;
-	   un simple swap(i,j)
-	 */
-	int tmp = altura;
-	altura = largo;
-	largo = tmp;
 
 	char** aux = malloc(sizeof(char*)*altura);
 
@@ -36,7 +29,7 @@ char** rotateL2(char** ppc) {
 
 	for (i = 0; i < altura; ++i) {
 		for (j = 0; j < largo; ++j)
-			*(*(aux+i)+j) = *(*(ppc+j)+altura-1-i);
+			*(*(aux+i)+j) = invColor2(*(*(ppc+i)+j));
 		// dandole fin al string ultimo caracter = 0
 		*(*(aux+i)+largo) = 0;
 	}	
@@ -64,3 +57,14 @@ int width(char** ppc) {
 		c++;
 	return c;
 }
+char invColor2(char c) {
+	
+	switch (c) {
+		case '_': return '=';
+		case '=': return '_';
+		case '.': return '@';
+		case '@': return '.';
+		case ' ': return ' ';
+	}
+	return '#';
+}  
