@@ -65,3 +65,23 @@ char** up(char** elem1, char** elem2) {
 	return nuevo;
 }
 
+char** repeatH(char** elem1, int cont ) {
+  int welem1 = 0;
+  int lelem1 = 0;
+  char *palabra1 = (char*)elem1[0];
+  
+  for(lelem1; elem1[lelem1] != '\0'; lelem1++);
+  for(welem1; palabra1[welem1] != '\0'; welem1++);
+
+  char **nuevo;
+	nuevo = (char**) malloc(lelem1*sizeof(char*));
+  for (int i = 0;i < lelem1;i++){
+    nuevo[i] = (char*)malloc((welem1*cont)*sizeof(char));
+  }
+  for (int i = 0; i < lelem1; i++){
+    for (int j = 0;j < (welem1*cont); j++){
+      nuevo[i][j] = elem1[i][j%welem1];
+    }
+  }
+	return nuevo;
+}
