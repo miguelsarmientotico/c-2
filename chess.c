@@ -5,9 +5,10 @@
 
 void display(){
 
-	char** firstJoin = repeatH2(king, 3);
-
-	interpreter(firstJoin);
+	char** firstJoin = repeatH2(king, 8);
+  char** tablero = superImpose(firstJoin, repeatH(join(whiteSquare, reverse(whiteSquare)), 4));
+  
+	interpreter(tablero);
 }
 
 char** join2(char** fig, char** fig2){
@@ -27,7 +28,7 @@ char** join2(char** fig, char** fig2){
         *(*(aux + i) +j) = *(*(fig2 + i ) + (j - length(fig[0])));
     }
     
-    *(*(aux + i) + maxLength) = 0;
+   // *(*(aux + i) + maxLength) = 0;
   }
 
   *(aux + width(fig)) = 0;
@@ -52,7 +53,7 @@ char** up2(char** fig, char** fig2){
         *(*(aux + i) +j) = *(*(fig2 + (i - width(fig))) + j);
     }
     
-    *(*(aux + i) + length(fig[0])) = 0;
+    //*(*(aux + i) + length(fig[0])) = 0;
   }
 
   *(aux + maxWidth) = 0;
@@ -61,8 +62,8 @@ char** up2(char** fig, char** fig2){
 }
 
 char** repeatH2(char** fig, int n){
-  if(n <= 1)
-    return fig;
+  if(n <= 2)
+    return join2(fig, fig);
   else
     return join2(fig, repeatH2(fig, n-1));
 }
