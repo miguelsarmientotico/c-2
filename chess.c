@@ -3,18 +3,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-char** join(char** ppc) {
+char** join(char** pieza1, char** pieza2) {
+  char **nuevo; 
+	nuevo = (char**) malloc(58*sizeof(char*));
+  for (int i = 0;i < 58;i++){
+    nuevo[i] = (char*)malloc(58*sizeof(char));
+  }
 
-	int i;
-	int a = sizeof(ppc)/8;
-	//char** aux = malloc(sizeof(char*)*a);
-/*
-  for (i = 0; i < altura; ++i) {
-	  for (j = 0; j < largo; ++j)
-		  *(*(aux+i)+j) = invColor2(*(*(ppc+i)+j));
-		*(*(aux+i)+largo) = 0;
-	}	
-  */
-	return ppc;
+  for (int i = 0; i < 58; i++){
+    for (int j = 0;j < 58; j++){
+      nuevo[i][j] = '_';
+    }
+  }
+	return nuevo;
 }
 
