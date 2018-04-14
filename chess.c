@@ -5,7 +5,7 @@
 
 void display(){
 
-	char** w = flipV2(repeatH(up(king,queen), 2));
+	char** w = flipV2(join(king,queen));
 	char** s = king;
 	interpreter(w);
 }
@@ -13,24 +13,30 @@ void display(){
 /* create a image equal at parameter */
 char** flipV2(char** ppc) {
 
+	/* al ser una matriz de char 
+	   tenemos que darle final en cada puntero de char (string)
+	   y al puntero de puntero de char (*string)
+	   para decirle a la funcion 'interpreter'
+	   donde acaba un string y donde acaba la matriz
+	 */
 	int i, j, k;
-	char altura, largo;
-	altura = width(ppc);
-	largo = length(ppc[0]);
+	int largo = length(ppc[0]);
+	int altura = width(ppc);
 
 	char** aux = malloc(sizeof(char*)*altura);
 
 	for (k = 0; k < altura; k++)
 		*(aux+k) = malloc(sizeof(char)*largo);
 
-
-	for (i = 0; i < altura; ++i) 
+	for (i = 0; i < altura; ++i) {
 		for (j = 0; j < largo; ++j)
-			*(*(aux+i)+j) = *(*(ppc+i)+(largo-j-1));
-	
-	/*	for (k = 0; k < largo; ++k)
-		free(*(aux+k));
-		free(aux);*/
+			*(*(aux+i)+j) = *(*(ppc+i)+j);
+		// dandole fin al string ultimo caracter = 0
+		*(*(aux+i)+largo) = 0;
+	}	
+	//dandole fin al puntero de strings = 0
+	*(aux+altura) = 0;
+
 
 	return aux;
 }
