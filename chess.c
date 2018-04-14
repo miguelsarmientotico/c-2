@@ -3,29 +3,31 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-char** join(char** pieza1, char** pieza2) {
-  int ancho = 0;
-  int altura = 0;
-  //char* aux[] = &pieza1;
-  //largo = sizeof(pieza1)/sizeof(char*);
-  /*char* palabra = pieza1[0];
-  largo = 0;
-  ancho = 0;
-  for(largo; pieza1[largo][0] != '\0'; largo++);
-  */
-  //int largo = sizeof(pieza1)/sizeof(char*);
-  char *palabra = (char*)pieza1[0];
-  for(altura; pieza1[altura] != '\0'; altura++);
-  for(ancho; palabra[ancho] != '\0'; ancho++);
+char** join(char** elem1, char** elem2) {
+  int welem1 = 0;
+  int lelem1 = 0;
+  char *palabra1 = (char*)elem1[0];
+  for(lelem1; elem1[lelem1] != '\0'; lelem1++);
+  for(welem1; palabra1[welem1] != '\0'; welem1++);
   
+  int welem2 = 0;
+  int lelem2 = 0;
+  char *palabra2 = (char*)elem2[0];
+  for(lelem2; elem2[lelem2] != '\0'; lelem2++);
+  for(welem2; palabra2[welem2] != '\0'; welem2++);
+ 
+
   char **nuevo;
-	nuevo = (char**) malloc(altura*sizeof(char*));
-  for (int i = 0;i < altura;i++){
-    nuevo[i] = (char*)malloc(ancho*sizeof(char));
+	nuevo = (char**) malloc(lelem1*sizeof(char*));
+  for (int i = 0;i < lelem1;i++){
+    nuevo[i] = (char*)malloc((welem1+welem2)*sizeof(char));
   }
-  for (int i = 0; i < altura; i++){
-    for (int j = 0;j < ancho; j++){
-      nuevo[i][j] = '_';
+  for (int i = 0; i < lelem1; i++){
+    for (int j = 0;j < (welem1+welem2); j++){
+      if(j<welem1)
+        nuevo[i][j] = elem1[i][j];
+      else
+        nuevo[i][j] = elem2[i][j-welem1];
     }
   }
 	return nuevo;
