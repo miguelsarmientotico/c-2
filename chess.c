@@ -5,7 +5,7 @@
 
 void display(){
 
-	char** firstJoin = join2(king,queen);
+	char** firstJoin = up2(up2(king, queen), knight);
 
 	interpreter(firstJoin);
 }
@@ -26,12 +26,40 @@ char** join2(char** fig, char** fig2){
       else 
         *(*(aux + i) +j) = *(*(fig2 + i ) + (j - length(fig[0])));
     }
+    
+    *(*(aux + i) + maxLength) = 0;
   }
 
   *(aux + width(fig)) = 0;
 
   return aux;
 }
+
+char** up2(char** fig, char** fig2){
+  int i,j;
+
+  int maxWidth = width(fig) + width(fig2);
+  char** aux = malloc(sizeof(char*) * (maxWidth));
+
+  for(i = 0; i < maxWidth; i++)
+    *(aux + i) = malloc(sizeof(char) * length(fig[0]));
+
+  for(i = 0; i < maxWidth; ++i){
+    for(j = 0; j < length(fig[0]); ++j){
+      if(i < width(fig))
+          *(*(aux + i) + j) = *(*(fig + i) + j);
+      else 
+        *(*(aux + i) +j) = *(*(fig2 + (i - width(fig))) + j);
+    }
+    
+    *(*(aux + i) + length(fig[0])) = 0;
+  }
+
+  *(aux + maxWidth) = 0;
+
+  return aux;
+}
+
 
 /* return lenght of string */
 int length(char* a) {
