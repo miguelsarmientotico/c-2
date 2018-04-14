@@ -1,7 +1,6 @@
 
 #include "chess.h"
 #include "figures.h"
-#include <stdlib.h>
 #include <stdio.h>
 
 void display(){
@@ -14,24 +13,23 @@ void display(){
 char** join2(char** fig, char** fig2){
   int i,j;
 
-  int maxLength = length(fig) + length(fig2);
-  char** aux = malloc(sizeof(char) * (width(fig)));
+  int maxLength = length(fig[0]) + length(fig2[0]);
+  char** aux = malloc(sizeof(char*) * (width(fig)));
 
   for(i = 0; i < width(fig); i++)
     *(aux + i) = malloc(sizeof(char) * maxLength);
 
-  for(i = 0; i < width(fig); i++){
-    for(j = 0; j < maxLength; j++){
-      if(j < length(fig))
+  for(i = 0; i < width(fig); ++i){
+    for(j = 0; j < maxLength; ++j){
+      if(j < length(fig[0]))
           *(*(aux + i) + j) = *(*(fig + i) + j);
       else 
-        *(*(aux + i) +j) = *(*(fig2 + i ) + j);
+        *(*(aux + i) +j) = *(*(fig2 + i ) + (j - length(fig[0])));
     }
   }
 
   return aux;
 }
-
 
 /* return lenght of string */
 int length(char* a) {
