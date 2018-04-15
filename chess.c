@@ -149,3 +149,45 @@ char** flipH(char** elem) {
 	return nuevo;
 }
 
+char** rotateL(char** elem) {
+  int welem = 0;
+  int lelem = 0;
+  char *palabra = (char*)elem[0];
+  
+  for(lelem; elem[lelem] != '\0'; lelem++);
+  for(welem; palabra[welem] != '\0'; welem++);
+
+  char **nuevo;
+	nuevo = (char**) malloc(welem*sizeof(char*));
+  for (int i = 0;i < lelem;i++){
+    nuevo[i] = (char*)malloc(lelem*sizeof(char));
+  }
+  for (int i = 0; i < welem; i++){
+    for (int j = 0;j < lelem; j++){
+      nuevo[i][j] = elem[j][welem-i-1];
+    }
+  }
+	return nuevo;
+}
+
+char** rotateR(char** elem) {
+  int welem = 0;
+  int lelem = 0;
+  char *palabra = (char*)elem[0];
+  
+  for(lelem; elem[lelem] != '\0'; lelem++);
+  for(welem; palabra[welem] != '\0'; welem++);
+
+  char **nuevo;
+	nuevo = (char**) malloc(welem*sizeof(char*));
+  for (int i = 0;i < lelem;i++){
+    nuevo[i] = (char*)malloc(lelem*sizeof(char));
+  }
+  for (int i = 0; i < welem; i++){
+    for (int j = 0;j < lelem; j++){
+      nuevo[i][j] = elem[lelem-j-1][i];
+    }
+  }
+	return nuevo;
+}
+
