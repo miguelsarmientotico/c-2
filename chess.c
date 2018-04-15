@@ -191,3 +191,32 @@ char** rotateR(char** elem) {
 	return nuevo;
 }
 
+char** reverse(char** elem) {
+  int welem = 0;
+  int lelem = 0;
+  char *palabra = (char*)elem[0];
+  
+  for(lelem; elem[lelem] != '\0'; lelem++);
+  for(welem; palabra[welem] != '\0'; welem++);
+
+  char **nuevo;
+	nuevo = (char**) malloc(lelem*sizeof(char*));
+  for (int i = 0;i < lelem;i++){
+    nuevo[i] = (char*)malloc(welem*sizeof(char));
+  }
+  for (int i = 0; i < lelem; i++){
+    for (int j = 0;j < welem; j++){
+      if(elem[i][j] == '.')
+        nuevo[i][j] = '=';
+      else if(elem[i][j] == '_')
+        nuevo[i][j] = '=';
+      else if(elem[i][j] == '=')
+        nuevo[i][j] = '_';
+      else
+        nuevo[i][j] = elem[i][j];
+    }
+  }
+	return nuevo;
+}
+
+
