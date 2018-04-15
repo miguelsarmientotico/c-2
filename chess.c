@@ -128,3 +128,24 @@ char** flipV(char** elem) {
 	return nuevo;
 }
 
+char** flipH(char** elem) {
+  int welem = 0;
+  int lelem = 0;
+  char *palabra = (char*)elem[0];
+  
+  for(lelem; elem[lelem] != '\0'; lelem++);
+  for(welem; palabra[welem] != '\0'; welem++);
+
+  char **nuevo;
+	nuevo = (char**) malloc(lelem*sizeof(char*));
+  for (int i = 0;i < lelem;i++){
+    nuevo[i] = (char*)malloc(welem*sizeof(char));
+  }
+  for (int i = 0; i < lelem; i++){
+    for (int j = 0;j < welem; j++){
+      nuevo[i][j] = elem[lelem-i-1][j];
+    }
+  }
+	return nuevo;
+}
+
