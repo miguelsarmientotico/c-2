@@ -5,7 +5,7 @@
 
 
 void display() {
-	char** p = rotateL2(join(king, queen));
+	char** p = rotateR2(join(king, queen));
 	interpreter(p);
 }
 
@@ -102,7 +102,35 @@ char** rotateL2(char** ppc) {
 }
 
 char** rotateR2(char** ppc) {
+	int i, j;
+	int altura, largo;
 
+	altura = height(ppc);
+	largo = length(*ppc);
+	
+	/* change size */
+	int tmp = altura;
+	altura = largo;
+	largo = tmp;
+
+	char** aux = malloc(sizeof(char*) * altura);
+
+	i = 0;
+	j = 0;
+
+	while (i < altura) {
+		*(aux+i) = malloc(sizeof(char) * largo);
+		while (j < largo) {
+			*(*(aux+i)+j) = *(*(ppc+largo-1-j)+i);
+			j++;
+		}
+		*(*(aux+i)+largo) = 0;
+		i++;
+		j = 0;
+	}
+	*(aux+i) = 0;
+
+	return aux;	
 }
 
 char** reverse2(char** ppc) {
