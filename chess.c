@@ -219,4 +219,28 @@ char** reverse(char** elem) {
 	return nuevo;
 }
 
+char** superImpose(char** primero, char** segundo) {
+  int welem = 0;
+  int lelem = 0;
+  char *palabra = (char*)primero[0];
+  
+  for(lelem; primero[lelem] != '\0'; lelem++);
+  for(welem; palabra[welem] != '\0'; welem++);
+
+  char **nuevo;
+	nuevo = (char**) malloc(lelem*sizeof(char*));
+  for (int i = 0;i < lelem;i++){
+    nuevo[i] = (char*)malloc(welem*sizeof(char));
+  }
+  for (int i = 0; i < lelem; i++){
+    for (int j = 0;j < welem; j++){
+      if(primero[i][j] == ' ')
+        nuevo[i][j] = segundo[i][j];
+      else
+        nuevo[i][j] = primero[i][j];
+    }
+  }
+	return nuevo;
+}
+
 
