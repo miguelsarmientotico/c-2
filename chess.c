@@ -5,7 +5,7 @@
 
 
 void display() {
-	char** p = rotateR2(join(king, queen));
+	char** p = reverse(join(king, queen));
 	interpreter(p);
 }
 
@@ -134,7 +134,27 @@ char** rotateR2(char** ppc) {
 }
 
 char** reverse2(char** ppc) {
+	int i, j;
+	int altura, largo;
 
+	altura = height(ppc);
+	largo = length(*ppc);
+
+	char** aux = malloc(sizeof(char*) * altura);
+
+	i = 0;
+	j = 0;
+
+	while (*(ppc+i)) {
+		*(aux+i) = malloc(sizeof(char) * largo);
+		while (*(*(aux+i)+j) = invColor2(*(*(ppc+i)+j)))
+			j++;
+		i++;
+		j = 0;
+	}
+	*(aux+i) = 0;
+
+	return aux;
 }
 
 /* return fig1 side fig2 */
