@@ -1,70 +1,110 @@
-#include "chess.h"
-#include "figures.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include "chess.h"
+#include "figures.h"
 
-void display(){
 
-	char** w = reverse2(join(king,queen));
-	interpreter(w);
+void display() {
+	char** p = join(king, queen);
+	p = join(p, flipV2(p));
+	interpreter(p);
 }
 
-/* create a image equal at parameter */
-char** reverse2(char** ppc) {
+/* USE VERSION WHILE.C */
 
-	/* al ser una matriz de char 
-	   tenemos que darle final en cada puntero de char (string)
-	   y al puntero de puntero de char (*string)
-	   para decirle a la funcion 'interpreter'
-	   donde acaba un string y donde acaba la matriz
-	 */
-	int i, j, k;
-	int largo = length(ppc[0]);
-	int altura = width(ppc);
+/* 
+   while (*(ppc+i))
+   while (*(*(aux+i)+j) = *(*(ppc+i)+j);
+   j++;
+   j = 0;
+   i++;
+ *(aux+i) = 0;
 
-	char** aux = malloc(sizeof(char*)*altura);
+ */
 
-	for (k = 0; k < altura; k++)
-		*(aux+k) = malloc(sizeof(char)*largo);
+char** flipV2(char** ppc) {
+	int i, j;
+	int altura, largo;
 
-	for (i = 0; i < altura; ++i) {
-		for (j = 0; j < largo; ++j)
-			*(*(aux+i)+j) = invColor2(*(*(ppc+i)+j));
-		// dandole fin al string ultimo caracter = 0
-		*(*(aux+i)+largo) = 0;
-	}	
-	//	printf("%d,%d\n", altura, largo);
+	altura = height(ppc);
+	largo = length(*ppc);
 
-	//dandole fin al puntero de strings = 0
-	*(aux+altura) = 0;
+	char** aux = malloc(sizeof(char*) * altura);
 
-
+	i = 0;
+	j = 0;
+	
+	while (*(ppc+i)) {
+		*(aux+i) = malloc(sizeof(char) * largo);
+		while (*(*(aux+i)+j) = *(*(ppc+i)+largo-1-j))
+			j++;
+		i++;
+		j = 0;
+}
+	*(aux+i) = 0;
+	
 	return aux;
 }
 
-/* return lenght of string */
-int length(char* pc) {
+char** flipR2(char** ppc) {
+
+}
+
+char** rotateL2(char** ppc) {
+
+}
+
+char** rotateR2(char** ppc) {
+
+}
+
+char** reverse2(char** ppc) {
+
+}
+
+/* return fig1 side fig2 */
+char** superImpose2(char** fig1, char** fig2) {
+
+}
+
+char** join2(char** fig1, char** fig2) {
+
+}
+
+char** up2(char** fig1, char** fig2) {
+
+}
+
+char** repeatH2(char** ppc, int cant) {
+
+}
+
+char** repeatV2(char** ppc, int cant) {
+
+}
+
+int height(char** ppc) {
 	int c = 0;
+	while (*(ppc+c))
+		c++;
+	return c;
+}
+
+int length(char* pc) {
+	int c = 0; 
 	while (*(pc+c))
 		c++;
 	return c;
 }
 
-/* return the i */
-int width(char** ppc) {
-	int c = 0;
-	while(*(ppc+c))
-		c++;
-	return c;
-}
-char invColor2(char c) {
-	
-	switch (c) {
+char invColor2(char c){
+	switch( c ){
 		case '_': return '=';
 		case '=': return '_';
 		case '.': return '@';
 		case '@': return '.';
 		case ' ': return ' ';
 	}
+
 	return '#';
-}  
+}
