@@ -5,7 +5,7 @@
 
 
 void display() {
-	char** p = reverse(join(king, queen));
+	char** p = (superImpose2(reverse2(whiteSquare), queen));
 	interpreter(p);
 }
 
@@ -75,7 +75,7 @@ char** rotateL2(char** ppc) {
 
 	altura = height(ppc);
 	largo = length(*ppc);
-	
+
 	/* change size */
 	int tmp = altura;
 	altura = largo;
@@ -107,7 +107,7 @@ char** rotateR2(char** ppc) {
 
 	altura = height(ppc);
 	largo = length(*ppc);
-	
+
 	/* change size */
 	int tmp = altura;
 	altura = largo;
@@ -158,7 +158,42 @@ char** reverse2(char** ppc) {
 }
 
 /* return fig1 side fig2 */
-char** superImpose2(char** fig1, char** fig2) {
+char** superImpose2(char** pfig1, char** pfig2) {
+	int i, j;
+	int altura, largo;
+
+	/* we make the min value */
+	if (height(pfig1) < height(pfig2))
+		altura = height(pfig1);
+	else
+		altura = height(pfig2);
+
+	if (length(*pfig1) < length(*pfig2))
+		largo = length(*pfig1);
+	else
+		largo = length(*pfig2);
+
+	char** aux = malloc(sizeof(char*) * altura);
+
+	i = 0;
+	j = 0;
+
+	while (i < altura) {
+		*(aux+i) = malloc(sizeof(char) * largo);
+		while (j < largo) {
+			if (*(*(pfig2+i)+j) == '#' || *(*(pfig2+i)+j) == '.' || *(*(pfig2+i)+j) == '@')
+				*(*(aux+i)+j) = *(*(pfig2+i)+j);
+			else
+				*(*(aux+i)+j) = *(*(pfig1+i)+j);
+			j++;
+		}
+		*(*(aux+i)+j) = 0;
+		i++;
+		j = 0;
+	}
+	*(aux+i) = 0;
+
+	return aux;
 
 }
 
@@ -199,6 +234,7 @@ char invColor2(char c){
 		case '.': return '@';
 		case '@': return '.';
 		case ' ': return ' ';
+		case '\0': return '\0';
 	}
 
 	return '#';
