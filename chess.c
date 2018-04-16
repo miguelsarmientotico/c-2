@@ -15,14 +15,18 @@ char** join(char** elem1, char** elem2) {
   char *palabra2 = (char*)elem2[0];
   for(lelem2; elem2[lelem2] != '\0'; lelem2++);
   for(welem2; palabra2[welem2] != '\0'; welem2++);
- 
+  int largo = 0;
+  if(lelem1<lelem2)
+    largo=lelem1;
+  else
+    largo=lelem2;
 
   char **nuevo;
-	nuevo = (char**) malloc(lelem1*sizeof(char*));
-  for (int i = 0;i < lelem1;i++){
+	nuevo = (char**) malloc(largo*sizeof(char*));
+  for (int i = 0;i < largo;i++){
     nuevo[i] = (char*)malloc((welem1+welem2)*sizeof(char));
   }
-  for (int i = 0; i < lelem1; i++){
+  for (int i = 0; i < largo; i++){
     for (int j = 0;j < (welem1+welem2); j++){
       if(j<welem1)
         nuevo[i][j] = elem1[i][j];
@@ -47,15 +51,21 @@ char** up(char** elem1, char** elem2) {
   
   for(lelem2; elem2[lelem2] != '\0'; lelem2++);
   for(welem2; palabra2[welem2] != '\0'; welem2++);
- 
+  
+  int ancho = 0;
+  if(welem1<welem2)
+    ancho = welem1;
+  else
+    ancho = welem2;
+
 
   char **nuevo;
 	nuevo = (char**) malloc((lelem1+lelem2)*sizeof(char*));
   for (int i = 0;i < (lelem1+lelem2);i++){
-    nuevo[i] = (char*)malloc((welem1)*sizeof(char));
+    nuevo[i] = (char*)malloc((ancho)*sizeof(char));
   }
   for (int i = 0; i < (lelem1 +lelem2); i++){
-    for (int j = 0;j < welem1; j++){
+    for (int j = 0;j < ancho; j++){
       if(i<lelem1)
         nuevo[i][j] = elem1[i][j];
       else
@@ -206,14 +216,17 @@ char** reverse(char** elem) {
   }
   for (int i = 0; i < lelem; i++){
     for (int j = 0;j < welem; j++){
-      if(elem[i][j] == '.')
-        nuevo[i][j] = '=';
-      else if(elem[i][j] == '_')
+      if(elem[i][j] == '_')
         nuevo[i][j] = '=';
       else if(elem[i][j] == '=')
         nuevo[i][j] = '_';
-      else
-        nuevo[i][j] = elem[i][j];
+      else if(elem[i][j] == '.')
+        nuevo[i][j] = '@';
+      else if(elem[i][j] == '@')
+        nuevo[i][j] = '.';
+      else if(elem[i][j] == ' ')
+        nuevo[i][j] = ' ';
+      else nuevo[i][j] = '#';
     }
   }
 	return nuevo;
