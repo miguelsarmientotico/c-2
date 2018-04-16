@@ -53,8 +53,8 @@ char** join2(char** fig, char** fig2) {
 	j = 0;
 
 	while (*(fig + i)) {
-		*(aux+i) = (char*) malloc(sizeof(char) * largo + 1);
-		while (j < largo) {	
+		*(aux+i) = (char*) malloc(sizeof(char) * largo + 1);// probably you need to quit +1 of this line
+		while (j < largo) {	                                // I don't know if this is a problem only in my pc
       if (j < largo1)
 				*(*(aux + i) + j) = *(*(fig + i) + j);	
 			else
@@ -114,7 +114,7 @@ char** up2(char** fig, char** fig2) {
 	j = 0;
 
 	while (i < altura) {
-		*(aux+i) = (char*) malloc(sizeof(char) * largo + 1);
+		*(aux+i) = (char*) malloc(sizeof(char) * largo + 1); // here is the same idea of join, that +1 probably are unnecessary
 		while (j < largo) {	
       if (i < altura1)
 				*(*(aux + i) + j) = *(*(fig + i) + j);	
