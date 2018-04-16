@@ -1,21 +1,23 @@
 #include "chess.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 
 char** join(char** elem1, char** elem2) {
   int welem1 = 0;
   int lelem1 = 0;
+  
   char *palabra1 = (char*)elem1[0];
   for(lelem1; elem1[lelem1] != '\0'; lelem1++);
   for(welem1; palabra1[welem1] != '\0'; welem1++);
   
   int welem2 = 0;
   int lelem2 = 0;
+  
   char *palabra2 = (char*)elem2[0];
   for(lelem2; elem2[lelem2] != '\0'; lelem2++);
   for(welem2; palabra2[welem2] != '\0'; welem2++);
   int largo = 0;
+  
   if(lelem1<lelem2)
     largo=lelem1;
   else
@@ -34,7 +36,8 @@ char** join(char** elem1, char** elem2) {
         nuevo[i][j] = elem2[i][j-welem1];
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
 
 char** up(char** elem1, char** elem2) {
@@ -72,7 +75,8 @@ char** up(char** elem1, char** elem2) {
         nuevo[i][j] = elem2[i-lelem1][j];
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
 
 char** repeatH(char** elem1, int cont ) {
@@ -93,7 +97,8 @@ char** repeatH(char** elem1, int cont ) {
       nuevo[i][j] = elem1[i][j%welem1];
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
 
 char** repeatV(char** elem1, int cont ) {
@@ -114,6 +119,7 @@ char** repeatV(char** elem1, int cont ) {
       nuevo[i][j] = elem1[i%lelem1][j];
     }
   }
+
 	return nuevo;
 }
 
@@ -135,7 +141,8 @@ char** flipV(char** elem) {
       nuevo[i][j] = elem[i][welem-j-1];
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
 
 char** flipH(char** elem) {
@@ -156,7 +163,8 @@ char** flipH(char** elem) {
       nuevo[i][j] = elem[lelem-i-1][j];
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
 
 char** rotateL(char** elem) {
@@ -174,10 +182,11 @@ char** rotateL(char** elem) {
   }
   for (int i = 0; i < welem; i++){
     for (int j = 0;j < lelem; j++){
-      nuevo[i][j] = elem[j][welem-i-1];
+      nuevo[i][j] = elem[j][lelem-i-1];
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
 
 char** rotateR(char** elem) {
@@ -195,10 +204,11 @@ char** rotateR(char** elem) {
   }
   for (int i = 0; i < welem; i++){
     for (int j = 0;j < lelem; j++){
-      nuevo[i][j] = elem[lelem-j-1][i];
+      nuevo[i][j] = elem[welem-j-1][i];
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
 
 char** reverse(char** elem) {
@@ -229,7 +239,8 @@ char** reverse(char** elem) {
       else nuevo[i][j] = '#';
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
 
 char** superImpose(char** primero, char** segundo) {
@@ -253,7 +264,7 @@ char** superImpose(char** primero, char** segundo) {
         nuevo[i][j] = primero[i][j];
     }
   }
-	return nuevo;
+	
+  return nuevo;
 }
-
 
