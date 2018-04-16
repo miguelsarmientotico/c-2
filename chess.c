@@ -5,7 +5,7 @@
 
 
 void display() {
-	char** p = (superImpose2(reverse2(whiteSquare), queen));
+	char** p = (join2(reverse2(whiteSquare), queen));
 	interpreter(p);
 }
 
@@ -163,15 +163,8 @@ char** superImpose2(char** pfig1, char** pfig2) {
 	int altura, largo;
 
 	/* we make the min value */
-	if (height(pfig1) < height(pfig2))
-		altura = height(pfig1);
-	else
-		altura = height(pfig2);
-
-	if (length(*pfig1) < length(*pfig2))
-		largo = length(*pfig1);
-	else
-		largo = length(*pfig2);
+	altura = (height(pfig1) < height(pfig2))? height(pfig1): height(pfig2);
+	largo = (length(*pfig1) < length(*pfig2))? length(*pfig1): length(*pfig2);	
 
 	char** aux = malloc(sizeof(char*) * altura);
 
@@ -197,7 +190,34 @@ char** superImpose2(char** pfig1, char** pfig2) {
 
 }
 
-char** join2(char** fig1, char** fig2) {
+char** join2(char** pfig1, char** pfig2) {
+	int i, j;
+	int altura, largo;
+
+	altura = height(pfig1);		//also pfig2
+	largo = length(*pfig1) + length(*pfig2);
+
+	char** aux = malloc(sizeof(char*) * altura);
+
+	i = 0;
+	j = 0;
+
+	while (*(pfig1+i)) {
+		*(aux+i) = malloc(sizeof(char) * largo);
+		while (j < largo) {	
+			if (j < length(*pfig1))
+				*(*(aux+i)+j) = *(*(pfig1+i)+j);	
+			else
+				*(*(aux+i)+j) = *(*(pfig2+i)+j+1-length(*pfig1));
+	j++;
+	}
+		*(*(aux+i)+j) = 0;		
+		i++;
+		j = 0;
+	}
+	*(aux+i) = 0;
+
+	return aux;
 
 }
 
