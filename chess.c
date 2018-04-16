@@ -7,12 +7,13 @@ void display(){
 
 	char** firstJoin = repeatV2(king, 8);
   char** tablero = superImpose(firstJoin, repeatV2(up(whiteSquare, reverse(whiteSquare)), 4));
-  char** tableros = repeatH2(tablero, 8);
+  char** algo = join(tablero, reverse(tablero));
+  char** tableros = repeatH2(algo, 4);
   
 	interpreter(tableros);
 }
 
-char** join2(char** fig, char** fig2){
+/*char** join2(char** fig, char** fig2){
   int i,j;
 
   int maxLength = length(fig[0]) + length(fig2[0]);
@@ -28,7 +29,7 @@ char** join2(char** fig, char** fig2){
       if(j < length1)
           *(*(aux + i) + j) = *(*(fig + i) + j);
       else 
-        *(*(aux + i) +j) = *(*(fig2 + i ) + (j - length1));
+        *(*(aux + i) + j) = *(*(fig2 + i ) + (j - length1));
     }
     
     *(*(aux + i) + maxLength) = 0;
@@ -37,7 +38,40 @@ char** join2(char** fig, char** fig2){
   *(aux + width1) = 0;
 
   return aux;
+}*/
+char** join2(char** fig, char** fig2) {
+	int i, j;
+	int altura, largo, largo1;
+
+	altura = width(fig);		
+  largo1 = length(*fig);
+  largo = largo1+ length(*fig2);
+
+	char** aux = malloc(sizeof(char*) * altura);
+
+	i = 0;
+	j = 0;
+
+	while (*(fig + i)) {
+		*(aux+i) = malloc(sizeof(char) * largo + 1);
+		while (j < largo) {	
+      if (j < largo1)
+				*(*(aux + i) + j) = *(*(fig + i) + j);	
+			else
+				*(*(aux + i) + j) = *(*(fig2 + i) + j - largo1);
+      j++;
+    
+    }
+    *(*(aux + i) + j) = 0;		
+		i++;
+		j = 0;
+	}
+	*(aux+i) = 0;
+
+	return aux;
+ 
 }
+
 
 char** up2(char** fig, char** fig2){
   int i,j;
