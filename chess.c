@@ -47,13 +47,13 @@ char** join2(char** fig, char** fig2) {
   largo1 = length(*fig);
   largo = largo1+ length(*fig2);
 
-	char** aux = malloc(sizeof(char*) * altura);
+	char** aux = (char**) malloc(sizeof(char*) * altura);
 
 	i = 0;
 	j = 0;
 
 	while (*(fig + i)) {
-		*(aux+i) = malloc(sizeof(char) * largo + 1);
+		*(aux+i) = (char*) malloc(sizeof(char) * largo + 1);
 		while (j < largo) {	
       if (j < largo1)
 				*(*(aux + i) + j) = *(*(fig + i) + j);	
@@ -63,17 +63,17 @@ char** join2(char** fig, char** fig2) {
     
     }
     *(*(aux + i) + j) = 0;		
-		i++;
+		i++;i
 		j = 0;
 	}
-	*(aux+i) = 0;
+	*(aux + i) = 0;
 
 	return aux;
  
 }
 
 
-char** up2(char** fig, char** fig2){
+/*char** up2(char** fig, char** fig2){
   int i,j;
 
   int maxWidth = width(fig) + width(fig2);
@@ -82,7 +82,7 @@ char** up2(char** fig, char** fig2){
   char** aux = (char**) malloc(sizeof(char*) * (maxWidth));
 
   for(i = 0; i < maxWidth; i++)
-    *(aux + i) = (char*) malloc(sizeof(char) * length1);
+    *(aux + i) = (char*) malloc(sizeof(char) * length1+1);
 
   for(i = 0; i < maxWidth; ++i){
     for(j = 0; j < length1; ++j){
@@ -98,7 +98,41 @@ char** up2(char** fig, char** fig2){
   *(aux + maxWidth) = 0;
 
   return aux;
+}*/
+
+char** up2(char** fig, char** fig2) {
+	int i, j;
+	int altura, largo, altura1;
+
+	altura1 = width(fig);		
+  largo = length(*fig);
+  altura = altura1+ width(fig2);
+
+	char** aux = (char**) malloc(sizeof(char*) * altura);
+
+	i = 0;
+	j = 0;
+
+	while (i < altura) {
+		*(aux+i) = (char*) malloc(sizeof(char) * largo + 1);
+		while (j < largo) {	
+      if (i < altura1)
+				*(*(aux + i) + j) = *(*(fig + i) + j);	
+			else
+				*(*(aux + i) + j) = *(*(fig2 + i - altura1) + j);
+      j++;
+    
+    }
+    *(*(aux + i) + j) = 0;		
+		i++;
+		j = 0;
+	}
+	*(aux + i) = 0;
+
+	return aux;
+ 
 }
+
 
 char** repeatH2(char** fig, int n){
   if(n <= 2)
